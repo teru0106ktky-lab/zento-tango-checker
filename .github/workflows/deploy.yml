@@ -1,0 +1,64 @@
+name: Generate Neural Audio & Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Restore cached audio MP3s
+        uses: actions/cache@v4
+        with:
+          path: audio
+          key: neural-audio-v1-${{ hashFiles('vocab.json', 'scripts/generate_audio.py') }}
+          restore-keys: |
+            neural-audio-v1-
+
+      - name: Install edge-tts
+        run: pip install --upgrade edge-tts
+
+      - name: Generate 220 Neural TTS MP3 files
+        run: python scripts/generate_audio.py
+
+      - name: Assemble static site for GitHub Pages
+        run: |
+          mkdir -p _site
+          cp index.html vocab.json vocab-data.js manifest.json sw.js icon.svg icon-192.png icon-512.png apple-touch-icon.png _site/
+          cp -r audio _site/audio
+          ls -lh _site/audio | head -n 15
+          echo "Total MP3 files: $(ls -1 _site/audio/*.mp3 | wc -l)"
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
