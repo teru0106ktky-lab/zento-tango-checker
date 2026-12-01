@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="55%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="64" y="64" width="384" height="384" rx="72" fill="rgba(255,255,255,0.13)" stroke="rgba(255,255,255,0.3)" stroke-width="4"/>
+  <text x="256" y="238" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="800" fill="#ffffff" letter-spacing="-2">EN·ZH</text>
+  <rect x="124" y="284" width="264" height="8" rx="4" fill="rgba(255,255,255,0.55)"/>
+  <text x="256" y="366" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="700" fill="#ffffff" letter-spacing="2">55 VOCAB</text>
+</svg>

@@ -1,0 +1,30 @@
+{
+  "name": "2026 全統記述Ⅲ 単語マスター（英・中）",
+  "short_name": "全統単語55",
+  "description": "2026 全統記述Ⅲ 大問4・5（全55語）英語＆中国語デュアル音声チェックPWAアプリ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
